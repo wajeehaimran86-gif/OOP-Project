@@ -1,0 +1,22 @@
+classDiagram
+direction TB
+class GameException{
+ <<base>>
+ #string message
+ #bool costsCredibility
+ +what() string
+ +penalizesPlayer() bool
+ +abortsGame() bool
+}
+GameException <|-- FileException
+GameException <|-- InvalidInputException
+GameException <|-- InvalidPositionException
+GameException <|-- SlotFilledException
+GameException <|-- InvalidWordException
+GameException <|-- RackFullException
+GameException <|-- RackEmptyException
+GameException <|-- InterviewDeniedException
+GameException <|-- RowIncompleteException
+GameException <|-- EvidenceMissingException
+GameException <|-- WrongAccusationException
+GameException <|-- ArrayIndexException

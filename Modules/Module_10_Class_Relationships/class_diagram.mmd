@@ -1,0 +1,172 @@
+classDiagram
+direction TB
+class GameException{
+ #string message
+ #bool costsCredibility
+ +what() string
+ +penalizesPlayer() bool
+ +abortsGame() bool
+}
+class Character{
+ <<abstract>>
+ #string characterName
+ #string characterRole
+ #string nationality
+ #bool isCulprit
+ #bool interviewed
+ +display()* void
+ +getClue() Clue
+ +requiredCredibility() int
+}
+class Victim{
+ -WordRow clueRowChar
+ -char letterClueChar
+ -int boardPosChar
+}
+class Suspect{
+ #WordRow clueRowChar
+ #char letterClueChar
+ #int boardPosChar
+}
+class Detective{
+ -int credibility
+ -int turns
+ -string solvedWord1
+ -string solvedWord2
+ +useTurn() void
+ +loseCredibility(int) void
+ +getRack(WordRow) TileRack
+}
+class BusinessRelations
+class CloseRelations
+class HouseHelp
+class Partner
+class PA
+class Cook
+class Guard
+class Servant
+class OwnerChild
+Character <|-- Victim
+Character <|-- Suspect
+Character <|-- Detective
+Suspect <|-- BusinessRelations : virtual
+Suspect <|-- CloseRelations : virtual
+Suspect <|-- HouseHelp
+BusinessRelations <|-- Partner
+BusinessRelations <|-- PA
+CloseRelations <|-- PA
+CloseRelations <|-- OwnerChild
+HouseHelp <|-- Cook
+HouseHelp <|-- Guard
+HouseHelp <|-- Servant
+class DynamicArray~T~{
+ -T* data
+ -int count
+ -int capacity
+ +add(T) void
+ +fill(int) void
+ +operator[](int) T
+ +size() int
+}
+class Tile{
+ +char tileLetter
+ +bool filled
+ +operator==() bool
+}
+class Clue{
+ +char clueLetter
+ +int cluePosition
+ +WordRow clueRow
+}
+class Location{
+ +string locName
+ +char letterClueLoc
+ +int boardPosLoc
+ +WordRow locRow
+ +bool locSearchFlag
+}
+class ClueProfile{
+ +string role
+ +string word1
+ +string word2
+}
+class TileRack{
+ -int maxTiles
+ +addTile(Clue) void
+ +removeLastTile() Clue
+ +display() void
+ +operator+(TileRack) string
+}
+class Cottage{
+ +int LOCATION_COUNT$
+ +addLocation(Location) void
+ +isSearched(int) bool
+ +getClueAt(int) Clue
+}
+class Scrabble{
+ -string target1
+ -string target2
+ +placeLetter(Clue) void
+ +isRowComplete(WordRow) bool
+ +checkWord(WordRow,string) bool
+}
+class GameRules{
+ -int maxTurns
+ -int startingCredibility
+ +load(string) void
+}
+class ScoreBoard{
+ -string fileName
+ +addScore() void
+ +display() void
+}
+class GameEngine{
+ <<singleton>>
+ -GameState state
+ -int culpritProfile
+ +getInstance()$ GameEngine
+ +run() void
+ +handleException(GameException) void
+}
+class GameState{
+ <<enumeration>>
+ Menu
+ Playing
+ Won
+ Lost
+ Exit
+}
+class MenuChoice{
+ <<enumeration>>
+ NewGame
+ ScoreBoard
+ About
+ Rules
+ Exit
+}
+class WordRow{
+ <<enumeration>>
+ Word1
+ Word2
+}
+GameEngine *-- Detective : composition
+GameEngine *-- Cottage : composition
+GameEngine *-- Scrabble : composition
+GameEngine *-- TileRack : composition
+GameEngine *-- GameRules : composition
+GameEngine --> ScoreBoard : association
+GameEngine o-- Character : people[8]
+GameEngine o-- ClueProfile
+Cottage o-- Location : aggregation
+Scrabble o-- Tile : aggregation
+TileRack o-- Clue : aggregation
+Detective *-- TileRack : 2 racks
+Cottage ..> DynamicArray
+Scrabble ..> DynamicArray
+TileRack ..> DynamicArray
+GameEngine ..> GameException : dependency
+GameEngine ..> Character : friend
+GameEngine ..> GameState
+GameEngine ..> MenuChoice
+Clue ..> WordRow
+Location ..> WordRow
